@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react'
-// import logo from './assets/logo.png'
-import newlogo from './assets/newlogo.webp'
+import logo from './assets/focaltime_logo.svg'
 import './App.css'
 import {
   DEFAULT_SETTINGS,
@@ -93,7 +92,7 @@ function App() {
     <main className={`app-shell mode-${timer.mode}`}>
       <header className="topbar">
         <a className="brand" href="/" aria-label="Pomodoro home">
-          <img className="brand-logo" src={newlogo} alt="Pomodoro" />
+          <img className="brand-logo" src={logo} alt="Pomodoro" />
         </a>
         <button className="settings-button" onClick={openSettings} type="button">
           <span aria-hidden="true">⚙</span>

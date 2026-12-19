@@ -16,10 +16,10 @@ export function useDocumentTitle(
   useEffect(() => {
     document.title = isRunning
       ? `${formatTime(remainingMs)} • ${MODE_LABELS[mode]}`
-      : 'Pomodoro Timer';
+      : 'FocalTime';
 
     return () => {
-      document.title = 'Pomodoro Timer';
+      document.title = 'FocalTime';
     };
   }, [remainingMs, mode, isRunning]);
 }
