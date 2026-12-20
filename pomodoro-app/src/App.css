@@ -338,7 +338,7 @@ button {
 }
 
 .timer-display {
-  width: min(320px, 78vw);
+  width: min(420px, 92vw);
   margin-top: 27px;
   display: flex;
   flex-direction: column;
@@ -367,13 +367,52 @@ button {
 }
 
 .time {
+  display: flex;
+  align-items: center;
+  column-gap: 0.025em;
   margin: 5px 0;
   color: #272e29;
   font-variant-numeric: tabular-nums;
-  font-size: clamp(63px, 12vw, 82px);
+  font-size: clamp(76px, 24vw, 128px);
   font-weight: 570;
-  letter-spacing: -5px;
-  line-height: 1.1;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.time-digit-window {
+  width: 0.66em;
+  height: 1.2em;
+  padding: 0 0.025em;
+  display: inline-block;
+  overflow: hidden;
+  flex: 0 0 0.66em;
+}
+
+.time-digit {
+  display: block;
+  animation: timer-time-slide-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.time-separator {
+  display: block;
+  flex: 0 0 auto;
+}
+
+@keyframes timer-time-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-80%);
+  }
+
+  68% {
+    opacity: 1;
+    transform: translateY(4%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .remaining-track {
@@ -1018,6 +1057,7 @@ button {
     animation: none;
   }
 
+  .time-digit {
   .settings-tab-indicator {
     transition: none;
   }

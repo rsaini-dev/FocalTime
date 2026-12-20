@@ -34,7 +34,21 @@ function TimerDisplay({
           className="timer-illustration"
           src={mode === 'focus' ? workingIllustration : restingIllustration}
         />
-        <span className="time">{time}</span>
+        <span aria-hidden="true" className="time">
+          {[...time].map((character, index) =>
+            character === ':' ? (
+              <span className="time-separator" key={`separator-${index}`}>
+                {character}
+              </span>
+            ) : (
+              <span className="time-digit-window" key={index}>
+                <span className="time-digit" key={character}>
+                  {character}
+                </span>
+              </span>
+            ),
+          )}
+        </span>
         <div
           aria-label="Time remaining"
           aria-valuemax={100}
