@@ -1,23 +1,11 @@
-import logo from '../../assets/focaltime_logo.svg'
+import logo from "../../assets/focaltime-logo.svg"
 
-interface AppHeaderProps {
-  onOpenSettings: () => void
-}
-
-function AppHeader({ onOpenSettings }: AppHeaderProps) {
+function AppHeader() {
   return (
     <header className="topbar">
-      <a className="brand" href="/" aria-label="Pomodoro home">
-        <img className="brand-logo" src={logo} alt="Pomodoro" />
+      <a aria-label="FocalTime home" className="brand" href="/">
+        <img alt="" className="brand-logo" src={logo} />
       </a>
-      <button
-        className="settings-button"
-        onClick={onOpenSettings}
-        type="button"
-      >
-        <span aria-hidden="true">⚙</span>
-        Settings
-      </button>
     </header>
   )
 }

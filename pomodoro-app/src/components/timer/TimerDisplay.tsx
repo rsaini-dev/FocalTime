@@ -1,6 +1,10 @@
+import restingIllustration from '../../assets/resting.svg'
+import workingIllustration from '../../assets/working.svg'
+import type { TimerMode } from '../../types/pomodoro'
 import { formatTime } from '../../utils/formatTime'
 
 interface TimerDisplayProps {
+  mode: TimerMode
   modeLabel: string
   remainingMs: number
   progress: number
@@ -8,6 +12,7 @@ interface TimerDisplayProps {
 }
 
 function TimerDisplay({
+  mode,
   modeLabel,
   remainingMs,
   progress,
@@ -24,6 +29,11 @@ function TimerDisplay({
     >
       <div className="timer-readout">
         <span className="timer-mode-label">{modeLabel}</span>
+        <img
+          alt={mode === 'focus' ? 'Dolphin working at a laptop' : 'Dolphin resting'}
+          className="timer-illustration"
+          src={mode === 'focus' ? workingIllustration : restingIllustration}
+        />
         <span className="time">{time}</span>
         <div
           aria-label="Time remaining"

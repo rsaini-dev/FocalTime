@@ -2,6 +2,7 @@ import soundUrl from '../assets/sounds/bell.mp3'
 import type { PomodoroSettings } from '../types/pomodoro'
 
 export const DEFAULT_SETTINGS: PomodoroSettings = {
+  theme: 'light',
   focusMinutes: 25,
   shortBreakMinutes: 5,
   longBreakMinutes: 15,

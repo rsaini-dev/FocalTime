@@ -1,47 +1,33 @@
-import { Pause, Play, RotateCcw, SkipForward } from 'lucide-react'
+import { Pause, Play, RotateCcw } from 'lucide-react'
 
 interface TimerControlsProps {
   isRunning: boolean
   onReset: () => void
   onToggle: () => void
-  onSkip: () => void
 }
 
-function TimerControls({
-  isRunning,
-  onReset,
-  onToggle,
-  onSkip,
-}: TimerControlsProps) {
+function TimerControls({ isRunning, onReset, onToggle }: TimerControlsProps) {
   return (
     <div className="timer-controls">
       <button
         aria-label="Reset timer"
-        className="secondary-control"
+        className="timer-reset"
         onClick={onReset}
         type="button"
       >
-        <RotateCcw aria-hidden="true" size={18} />
+        <RotateCcw aria-hidden="true" size={22} />
       </button>
       <button
         aria-label={isRunning ? 'Pause timer' : 'Start focus timer'}
-        className="primary-control"
+        className="timer-toggle"
         onClick={onToggle}
         type="button"
       >
         {isRunning ? (
-          <Pause aria-hidden="true" size={18} />
+          <Pause aria-hidden="true" size={32} />
         ) : (
-          <Play aria-hidden="true" size={18} />
+          <Play aria-hidden="true" size={32} />
         )}
-      </button>
-      <button
-        aria-label="Skip to next session"
-        className="secondary-control"
-        onClick={onSkip}
-        type="button"
-      >
-        <SkipForward aria-hidden="true" size={18} />
       </button>
     </div>
   )
