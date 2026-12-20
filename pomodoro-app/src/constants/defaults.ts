@@ -13,4 +13,5 @@ export const DEFAULT_SETTINGS: PomodoroSettings = {
 }
 
 export const SETTINGS_STORAGE_KEY = 'pomodoro-settings'
+export const SESSION_HISTORY_STORAGE_KEY = 'pomodoro-session-history'
 export const SOUND_URL = soundUrl
