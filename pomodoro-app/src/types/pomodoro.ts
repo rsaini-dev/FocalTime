@@ -1,5 +1,14 @@
 export type TimerMode = 'focus' | 'shortBreak' | 'longBreak';
 
+export type CompletedSessionTitle = 'Session' | 'Break' | 'Long break';
+
+export interface CompletedSession {
+  id: string;
+  title: CompletedSessionTitle;
+  durationMinutes: number;
+  completedAt: string;
+}
+
 export interface PomodoroSettings {
   theme: 'light' | 'dark';
   focusMinutes: number;

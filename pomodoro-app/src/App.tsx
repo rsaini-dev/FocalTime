@@ -8,6 +8,7 @@ import type { AppTab } from './components/timer/ModeSelector'
 import TimerPanel from './components/timer/TimerPanel'
 import {
   DEFAULT_SETTINGS,
+  SESSION_HISTORY_STORAGE_KEY,
   SETTINGS_STORAGE_KEY,
   SOUND_URL,
 } from './constants/defaults'
@@ -15,7 +16,12 @@ import { useAudioNotification } from './hooks/useAudioNotification'
 import { useDocumentTitle } from './hooks/useDocumentTitle'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import { usePomodoroTimer } from './hooks/usePomodoroTimer'
-import type { PomodoroSettings, TimerMode } from './types/pomodoro'
+import type {
+  CompletedSession,
+  CompletedSessionTitle,
+  PomodoroSettings,
+  TimerMode,
+} from './types/pomodoro'
 
 const MODE_LABELS: Record<TimerMode, string> = {
   focus: 'Focus session',
@@ -23,10 +29,20 @@ const MODE_LABELS: Record<TimerMode, string> = {
   longBreak: 'Long break',
 }
 
+const SESSION_TITLES: Record<TimerMode, CompletedSessionTitle> = {
+  focus: 'Session',
+  shortBreak: 'Break',
+  longBreak: 'Long break',
+}
+
 function App() {
   const [settings, setSettings] = useLocalStorage<PomodoroSettings>(
     SETTINGS_STORAGE_KEY,
     DEFAULT_SETTINGS,
+  )
+  const [sessionHistory, setSessionHistory] = useLocalStorage<CompletedSession[]>(
+    SESSION_HISTORY_STORAGE_KEY,
+    [],
   )
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [activeView, setActiveView] = useState<'focus' | 'stats'>('focus')
@@ -37,6 +53,22 @@ function App() {
 
   const handleSessionComplete = useCallback(
     (completedMode: TimerMode) => {
+      const completedAt = new Date()
+      const durationMinutesByMode: Record<TimerMode, number> = {
+        focus: settings.focusMinutes,
+        shortBreak: settings.shortBreakMinutes,
+        longBreak: settings.longBreakMinutes,
+      }
+
+      setSessionHistory((current) => [
+        ...current,
+        {
+          id: completedAt.toISOString(),
+          title: SESSION_TITLES[completedMode],
+          durationMinutes: durationMinutesByMode[completedMode],
+          completedAt: completedAt.toISOString(),
+        },
+      ])
       notify(
         `${MODE_LABELS[completedMode]} complete`,
         completedMode === 'focus'
@@ -44,7 +76,7 @@ function App() {
           : 'Your break is complete. Ready to focus again?',
       )
     },
-    [notify],
+    [notify, settings, setSessionHistory],
   )
 
   const timer = usePomodoroTimer({
@@ -101,7 +133,7 @@ function App() {
       ) : (
         <StatsPage
           activeTab={settingsOpen ? 'settings' : activeView}
-          completedFocusSessions={timer.completedFocusSessions}
+          sessions={sessionHistory}
           onSelectTab={selectTab}
         />
       )}
