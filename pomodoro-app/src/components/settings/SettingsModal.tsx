@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { COLOR_THEMES, getColorTheme } from '../../constants/colorThemes'
 import type { PomodoroSettings } from '../../types/pomodoro'
 
 interface SettingsModalProps {
@@ -11,7 +12,7 @@ function SettingsModal({ settings, onClose, onSave }: SettingsModalProps) {
   const [activeSection, setActiveSection] = useState<'timer' | 'app'>('timer')
   const [draftSettings, setDraftSettings] = useState<PomodoroSettings>(() => ({
     ...settings,
-    theme: settings.theme === 'dark' ? 'dark' : 'light',
+    theme: getColorTheme(settings.theme).id,
   }))
 
   const updateDuration = (
@@ -56,6 +57,10 @@ function SettingsModal({ settings, onClose, onSave }: SettingsModalProps) {
           className="settings-tabs"
           role="group"
         >
+          <span
+            aria-hidden="true"
+            className={`settings-tab-indicator ${activeSection}`}
+          />
           <button
             aria-pressed={activeSection === 'timer'}
             className={
@@ -133,23 +138,42 @@ function SettingsModal({ settings, onClose, onSave }: SettingsModalProps) {
         {activeSection === 'app' && (
           <div className="settings-section">
             <h3>App settings</h3>
-            <label className="setting-row" htmlFor="theme">
-              <span>Theme</span>
-              <select
-                className="setting-select"
-                id="theme"
-                onChange={(event) =>
-                  setDraftSettings((current) => ({
-                    ...current,
-                    theme: event.target.value === 'dark' ? 'dark' : 'light',
-                  }))
-                }
-                value={draftSettings.theme}
+            <div className="theme-setting">
+              <span className="theme-setting-label">Theme</span>
+              <div
+                aria-label="Color theme"
+                className="theme-options"
+                role="radiogroup"
               >
-                <option value="light">Light</option>
-                <option value="dark">Dark</option>
-              </select>
-            </label>
+                {COLOR_THEMES.map(({ id, label, swatch }) => (
+                  <button
+                    aria-checked={draftSettings.theme === id}
+                    aria-label={`${label} theme`}
+                    className={
+                      draftSettings.theme === id
+                        ? 'theme-choice active'
+                        : 'theme-choice'
+                    }
+                    key={id}
+                    onClick={() =>
+                      setDraftSettings((current) => ({
+                        ...current,
+                        theme: id,
+                      }))
+                    }
+                    role="radio"
+                    type="button"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="theme-swatch"
+                      style={{ backgroundColor: swatch }}
+                    />
+                    <span>{label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
             <label className="setting-row" htmlFor="autoStartBreaks">
               <span>Auto-start breaks</span>
               <input
@@ -208,7 +232,7 @@ function SettingsModal({ settings, onClose, onSave }: SettingsModalProps) {
             onClick={() => onSave(draftSettings)}
             type="button"
           >
-            Save settings
+            Save
           </button>
         </div>
       </section>
