@@ -1,6 +1,7 @@
 export type TimerMode = 'focus' | 'shortBreak' | 'longBreak';
 
 export interface PomodoroSettings {
+  theme: 'light' | 'dark';
   focusMinutes: number;
   shortBreakMinutes: number;
   longBreakMinutes: number;

@@ -3,6 +3,8 @@ import './App.css'
 import AppHeader from './components/layout/AppHeader'
 import PageFooter from './components/layout/PageFooter'
 import SettingsModal from './components/settings/SettingsModal'
+import StatsPage from './components/stats/StatsPage'
+import type { AppTab } from './components/timer/ModeSelector'
 import TimerPanel from './components/timer/TimerPanel'
 import {
   DEFAULT_SETTINGS,
@@ -27,6 +29,7 @@ function App() {
     DEFAULT_SETTINGS,
   )
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [activeView, setActiveView] = useState<'focus' | 'stats'>('focus')
   const { notify, requestNotificationPermission } = useAudioNotification(
     SOUND_URL,
     settings.soundEnabled,
@@ -51,8 +54,13 @@ function App() {
 
   useDocumentTitle(timer.remainingMs, timer.mode, timer.isRunning)
 
-  const openSettings = () => {
-    setSettingsOpen(true)
+  const selectTab = (tab: AppTab) => {
+    if (tab === 'settings') {
+      setSettingsOpen(true)
+      return
+    }
+
+    setActiveView(tab)
   }
 
   const saveSettings = (draftSettings: PomodoroSettings) => {
@@ -72,21 +80,31 @@ function App() {
   }
 
   return (
-    <main className={`app-shell mode-${timer.mode}`}>
-      <AppHeader onOpenSettings={openSettings} />
-      <TimerPanel
-        completedFocusSessions={timer.completedFocusSessions}
-        isRunning={timer.isRunning}
-        longBreakInterval={settings.longBreakInterval}
-        mode={timer.mode}
-        modeLabel={MODE_LABELS[timer.mode]}
-        onReset={() => timer.reset()}
-        onSelectMode={timer.switchMode}
-        onSkip={timer.skip}
-        onToggle={timer.isRunning ? timer.pause : startTimer}
-        progress={timer.progress}
-        remainingMs={timer.remainingMs}
-      />
+    <main
+      className={`app-shell mode-${timer.mode} theme-${settings.theme === 'dark' ? 'dark' : 'light'}`}
+    >
+      <AppHeader />
+      {activeView === 'focus' ? (
+        <TimerPanel
+          activeTab={settingsOpen ? 'settings' : activeView}
+          completedFocusSessions={timer.completedFocusSessions}
+          isRunning={timer.isRunning}
+          longBreakInterval={settings.longBreakInterval}
+          mode={timer.mode}
+          modeLabel={MODE_LABELS[timer.mode]}
+          onReset={() => timer.reset()}
+          onSelectTab={selectTab}
+          onToggle={timer.isRunning ? timer.pause : startTimer}
+          progress={timer.progress}
+          remainingMs={timer.remainingMs}
+        />
+      ) : (
+        <StatsPage
+          activeTab={settingsOpen ? 'settings' : activeView}
+          completedFocusSessions={timer.completedFocusSessions}
+          onSelectTab={selectTab}
+        />
+      )}
       <PageFooter />
 
       {settingsOpen && (

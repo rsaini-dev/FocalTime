@@ -1,39 +1,42 @@
-import type { TimerMode } from '../../types/pomodoro'
+import { ChartNoAxesColumn, Settings, Timer } from 'lucide-react'
 
-const MODES: { id: TimerMode; label: string }[] = [
-  { id: 'focus', label: 'Focus' },
-  { id: 'shortBreak', label: 'Short break' },
-  { id: 'longBreak', label: 'Long break' },
-]
+export type AppTab = 'focus' | 'stats' | 'settings'
+
+const TABS = [
+  { id: 'focus', label: 'Focus', Icon: Timer },
+  { id: 'stats', label: 'Stats', Icon: ChartNoAxesColumn },
+  { id: 'settings', label: 'Settings', Icon: Settings },
+] as const
 
 interface ModeSelectorProps {
-  mode: TimerMode
-  onSelectMode: (mode: TimerMode) => void
+  activeTab: AppTab
+  onSelectTab: (tab: AppTab) => void
 }
 
-function ModeSelector({ mode, onSelectMode }: ModeSelectorProps) {
-  const modeIndex = MODES.findIndex(({ id }) => id === mode)
+function ModeSelector({ activeTab, onSelectTab }: ModeSelectorProps) {
+  const activeIndex = TABS.findIndex(({ id }) => id === activeTab)
 
   return (
-    <nav className="mode-selector" aria-label="Timer mode">
+    <nav className="mode-selector" aria-label="Main navigation">
       <span
         aria-hidden="true"
         className="mode-indicator"
         style={{
-          transform: `translateX(calc(${modeIndex * 100}% + ${modeIndex * 4}px))`,
+          transform: `translateX(calc(${activeIndex * 100}% + ${activeIndex * 4}px))`,
         }}
       >
-        <span className="mode-indicator-shape" key={mode} />
+        <span className="mode-indicator-shape" key={activeTab} />
       </span>
-      {MODES.map(({ id, label }) => (
+      {TABS.map(({ id, label, Icon }) => (
         <button
-          aria-pressed={mode === id}
-          className={mode === id ? 'mode-tab active' : 'mode-tab'}
+          aria-current={activeTab === id ? 'page' : undefined}
+          className={activeTab === id ? 'mode-tab active' : 'mode-tab'}
           key={id}
-          onClick={() => onSelectMode(id)}
+          onClick={() => onSelectTab(id)}
           type="button"
         >
-          {label}
+          <Icon aria-hidden="true" size={16} strokeWidth={2} />
+          <span>{label}</span>
         </button>
       ))}
     </nav>
