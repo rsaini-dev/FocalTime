@@ -12,6 +12,7 @@ import {
   SETTINGS_STORAGE_KEY,
   SOUND_URL,
 } from './constants/defaults'
+import { getColorTheme } from './constants/colorThemes'
 import { useAudioNotification } from './hooks/useAudioNotification'
 import { useDocumentTitle } from './hooks/useDocumentTitle'
 import { useLocalStorage } from './hooks/useLocalStorage'
@@ -46,6 +47,7 @@ function App() {
   )
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [activeView, setActiveView] = useState<'focus' | 'stats'>('focus')
+  const colorScheme = getColorTheme(settings.theme).colorScheme
   const { notify, requestNotificationPermission } = useAudioNotification(
     SOUND_URL,
     settings.soundEnabled,
@@ -113,7 +115,7 @@ function App() {
 
   return (
     <main
-      className={`app-shell mode-${timer.mode} theme-${settings.theme === 'dark' ? 'dark' : 'light'}`}
+      className={`app-shell mode-${timer.mode} theme-${colorScheme}`}
     >
       <AppHeader />
       {activeView === 'focus' ? (
