@@ -98,7 +98,6 @@ export function usePomodoroTimer({
 
     const handleComplete = () => {
       endTimeRef.current = null;
-      onCompleteRef.current?.(mode);
 
       const nextMode = getNextMode(mode, completedFocusSessions);
       if (mode === 'focus') {
@@ -111,6 +110,7 @@ export function usePomodoroTimer({
           : settings.autoStartBreaks;
 
       switchMode(nextMode, shouldAutoStart);
+      onCompleteRef.current?.(mode);
     };
 
     const tick = () => {
